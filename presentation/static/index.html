@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Josafá de Pinho Souza" />
+  <meta name="copyright" content="Copyright © 2026 Josafá de Pinho Souza" />
   <title>QA Agent Lab — Console de Treinamento (ATM / POS / PDV)</title>
   <style>
     :root {
@@ -256,6 +258,26 @@
       background: #080d1a;
       border-radius: 8px;
       border: 1px solid var(--border);
+    }
+    .app-footer {
+      max-width: 1380px;
+      margin: 24px auto 28px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .app-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .app-footer a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -673,6 +695,16 @@
       </div>
     </section>
   </main>
+
+  <footer class="app-footer">
+    <span><strong>Copyright &copy; 2026 Josafá de Pinho Souza.</strong> Todos os direitos reservados (Licença MIT).</span>
+    <span>
+      QA Agent Lab &bull;
+      <a href="https://github.com/Josafasouza/qa-agent-lab" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+      <a href="https://www.linkedin.com/in/josafa/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &bull;
+      <a href="/docs" target="_blank" rel="noopener noreferrer">OpenAPI Docs</a>
+    </span>
+  </footer>
 
   <script>
     (function () {

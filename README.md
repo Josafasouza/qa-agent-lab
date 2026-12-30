@@ -54,3 +54,12 @@ E ajuste as variáveis no `.env` (`STATE_BACKEND=redis`, `LLM_MODE=openai|azure|
 python -m compileall -q domain application infrastructure presentation tests
 python -m unittest discover -s tests -v
 ```
+
+---
+
+## Autoria e Direitos Autorais
+
+**Copyright © 2026 Josafá de Pinho Souza.**
+
+Projeto arquitetado e desenvolvido por **Josafá de Pinho Souza** ([GitHub](https://github.com/Josafasouza) | [LinkedIn](https://www.linkedin.com/in/josafa/)).
+Distribuído sob a licença MIT — consulte o arquivo [LICENSE](LICENSE) para mais detalhes.

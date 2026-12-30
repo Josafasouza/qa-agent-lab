@@ -90,6 +90,14 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
         description="Esteira agêntica de QA para meios de pagamento em Clean Architecture.",
         docs_url="/docs",
         redoc_url=None,
+        contact={
+            "name": "Josafá de Pinho Souza",
+            "url": "https://github.com/Josafasouza/qa-agent-lab",
+        },
+        license_info={
+            "name": "MIT License",
+            "url": "https://opensource.org/licenses/MIT",
+        },
     )
     app.state.container = container
 
@@ -153,6 +161,9 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
         return {
             "status": "ok",
             "service": "qa-agent-lab",
+            "author": "Josafá de Pinho Souza",
+            "copyright": "Copyright © 2026 Josafá de Pinho Souza",
+            "license": "MIT",
             "app_env": cfg.app_env,
             "state_backend": cfg.state_backend,
             "llm_mode": cfg.llm_mode,
