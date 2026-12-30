@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: "QA Agent Lab Dashboards"
+    orgId: 1
+    folder: "QA Agent Lab"
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

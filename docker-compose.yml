@@ -1,0 +1,74 @@
+services:
+  qa-lab-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: qa-lab-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      APP_ENV: "${APP_ENV:-development}"
+      STATE_BACKEND: "${STATE_BACKEND:-sqlite}"
+      LLM_MODE: "${LLM_MODE:-local}"
+      ENABLE_PRESIDIO: "${ENABLE_PRESIDIO:-false}"
+      ENABLE_LANGGRAPH: "${ENABLE_LANGGRAPH:-false}"
+      AUDIT_HMAC_SECRET: "${AUDIT_HMAC_SECRET:-qa-agent-lab-local-dev-secret-not-for-prod-0000}"
+      MAX_TRANSACTION_AMOUNT_CENTS: "${MAX_TRANSACTION_AMOUNT_CENTS:-500000}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}"
+      RATE_LIMIT_PER_MIN: "${RATE_LIMIT_PER_MIN:-120}"
+      SQLITE_DB_PATH: "/app/data/qa_agent_lab.db"
+      REDIS_URL: "${REDIS_URL:-redis://redis:6379/0}"
+      LLM_BASE_URL: "${LLM_BASE_URL:-https://api.openai.com/v1}"
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+      LLM_MODEL: "${LLM_MODEL:-gpt-4o-mini}"
+    volumes:
+      - qa_lab_data:/app/data
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    container_name: qa-lab-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: qa-lab-prometheus
+    restart: unless-stopped
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - qa-lab-app
+
+  grafana:
+    image: grafana/grafana:11.2.2
+    container_name: qa-lab-grafana
+    restart: unless-stopped
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: "${GRAFANA_ADMIN_USER:-admin}"
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:-change-me-local}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+volumes:
+  qa_lab_data:
+  redis_data:
+  grafana_data:

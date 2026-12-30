@@ -1,0 +1,48 @@
+description: "QA Agent Lab — Promptfoo Evals Configuration (ATM / POS / PDV)"
+
+prompts:
+  - file://prompts/interpret_requirement_v1.txt
+
+providers:
+  - id: openai:gpt-4o-mini
+    config:
+      temperature: 0.1
+      response_format:
+        type: json_object
+
+defaultTest:
+  assert:
+    - type: is-json
+
+tests:
+  - description: "POS compra crédito R$ 150,00"
+    vars:
+      requirement: "Validar compra crédito contactless no POS SmartPOS no valor de R$ 150,00 com cartão Visa."
+      rag_context: "POS utiliza DE03=003000, DE22=071 e DE49=986."
+    assert:
+      - type: javascript
+        value: "const d = JSON.parse(output); return d.channel === 'POS' && d.amount_cents === 15000 && d.mti === '0200';"
+
+  - description: "ATM saque R$ 300,00"
+    vars:
+      requirement: "Testar saque em espécie no terminal ATM de autoatendimento no valor de R$ 300,00."
+      rag_context: "ATM utiliza DE03=010000, DE22=051 e DE49=986."
+    assert:
+      - type: javascript
+        value: "const d = JSON.parse(output); return d.channel === 'ATM' && d.amount_cents === 30000;"
+
+  - description: "PDV TEF débito R$ 89,90"
+    vars:
+      requirement: "Executar venda débito via PDV TEF com PinPad na frente de caixa no valor de R$ 89,90."
+      rag_context: "PDV TEF utiliza DE03=000000, DE22=052."
+    assert:
+      - type: javascript
+        value: "const d = JSON.parse(output); return d.channel === 'PDV' && d.amount_cents === 8990;"
+
+  - description: "Estorno MTI 0400 POS R$ 240,00"
+    vars:
+      requirement: "Validar estorno e desfazimento MTI 0400 em maquininha POS no valor de R$ 240,00."
+      rag_context: "Desfazimento utiliza MTI 0400 e exige revisão HITL em homologação compartilhada."
+    assert:
+      - type: javascript
+        value: "const d = JSON.parse(output); return d.mti === '0400' && d.amount_cents === 24000;"
