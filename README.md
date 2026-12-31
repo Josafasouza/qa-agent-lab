@@ -1,5 +1,11 @@
 # QA Agent Lab — Console de Treinamento (ATM / POS / PDV)
 
+[![QA Agent Lab CI](https://github.com/Josafasouza/qa-agent-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Josafasouza/qa-agent-lab/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![Architecture](https://img.shields.io/badge/Clean%20Architecture-ISO%208583%20%7C%20HITL%20%7C%20HMAC-22c55e)
+
 Aplicação de referência pronta para produção, construída em **Clean Architecture estrita** (`domain/`, `application/`, `infrastructure/`, `presentation/`), demonstrando na prática os **6 laboratórios** de uma esteira agêntica de QA para meios de pagamento.
 
 ## Destaques Arquiteturais
