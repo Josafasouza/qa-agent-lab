@@ -57,6 +57,10 @@ python -m unittest discover -s tests -v
 
 ---
 
+## Manual de Operações e Glossário
+
+Consulte o guia passo a passo completo com exemplos e glossário técnico integrado em [docs/MANUAL_OPERACOES.md](docs/MANUAL_OPERACOES.md).
+
 ## Autoria e Direitos Autorais
 
 **Copyright © 2026 Josafá de Pinho Souza.**
