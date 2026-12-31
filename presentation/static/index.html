@@ -636,7 +636,7 @@
       <div class="card" style="margin-bottom:16px;">
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
           <h2 style="margin:0;">Arquitetura em 5 Camadas (Clean Architecture + Ports & Adapters)</h2>
-          <button id="btn-refresh-overview" class="btn secondary sm">Atualizar Telemetria</button>
+          <div class="row" style="gap:8px;"><span id="overview-last-sync" class="muted" style="font-size:0.78rem;"></span><button id="btn-refresh-overview" class="btn secondary sm">Atualizar Telemetria</button></div>
         </div>
         <svg class="arch" viewBox="0 0 1100 300" role="img" aria-label="Diagrama de Clean Architecture em 5 camadas">
           <defs>
@@ -1327,7 +1327,28 @@
       });
 
       document.getElementById("btn-reload-runs").addEventListener("click", loadOverview);
-      document.getElementById("btn-refresh-overview").addEventListener("click", loadOverview);
+      document.getElementById("btn-refresh-overview").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-refresh-overview");
+        const stamp = document.getElementById("overview-last-sync");
+        if (!btn) return;
+        btn.disabled = true;
+        btn.textContent = "Atualizando...";
+        try {
+          await Promise.all([loadOverview(), loadAuditLog()]);
+          const now = new Date().toLocaleTimeString("pt-BR");
+          if (stamp) stamp.textContent = "Última sync: " + now;
+          btn.textContent = "Atualizado ✓";
+          btn.classList.remove("secondary");
+          btn.classList.add("ok");
+        } finally {
+          setTimeout(() => {
+            btn.textContent = "Atualizar Telemetria";
+            btn.classList.remove("ok");
+            btn.classList.add("secondary");
+            btn.disabled = false;
+          }, 1400);
+        }
+      });
 
       // Lab 3: RAG Search
       async function runRagSearch() {
